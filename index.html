@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support — Boring Karma</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f5f0;
+      --grey: #2a2a2a;
+      --mid: #555;
+      --accent: #b8ff57;
+      --accent-dim: #6a9933;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Syne', sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.5rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #1a1a1a;
+      backdrop-filter: blur(12px);
+      background: rgba(10,10,10,0.85);
+    }
+
+    .nav-logo {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-logo span {
+      color: var(--mid);
+    }
+
+    .nav-badge {
+      border: 1px solid var(--accent-dim);
+      background: rgba(184,255,87,0.08);
+      color: var(--accent);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 14rem 2.5rem 8rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid var(--accent-dim);
+      background: rgba(184,255,87,0.07);
+      color: var(--accent);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 2.5rem;
+      letter-spacing: 0.04em;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .hero h1 .dim {
+      color: #333;
+    }
+
+    .hero p {
+      margin-top: 2rem;
+      font-size: 1.1rem;
+      color: #888;
+      max-width: 520px;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero p strong {
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    /* SECTION */
+    .section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2.5rem 6rem;
+    }
+
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      opacity: 0.8;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .faq-item {
+      border-top: 1px solid #1e1e1e;
+      padding: 1.8rem 0;
+      cursor: pointer;
+    }
+
+    .faq-item:last-child {
+      border-bottom: 1px solid #1e1e1e;
+    }
+
+    .faq-q {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+      transition: color 0.2s;
+    }
+
+    .faq-item:hover .faq-q {
+      color: var(--accent);
+    }
+
+    .faq-arrow {
+      font-size: 1.2rem;
+      color: var(--accent);
+      transition: transform 0.3s;
+      flex-shrink: 0;
+      margin-left: 1rem;
+    }
+
+    .faq-item.open .faq-arrow {
+      transform: rotate(45deg);
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+      color: #777;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 300px;
+      padding-top: 1rem;
+    }
+
+    /* CONTACT */
+    .contact-card {
+      border: 1px solid #1e1e1e;
+      border-radius: 2px;
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      position: relative;
+      overflow: hidden;
+      background: #0d0d0d;
+    }
+
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--accent);
+    }
+
+    .contact-card h2 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .contact-card p {
+      color: #666;
+      font-size: 0.95rem;
+      max-width: 420px;
+    }
+
+    .contact-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.9rem;
+      color: var(--accent);
+      border: 1px solid var(--accent-dim);
+      padding: 0.8rem 1.4rem;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+      width: fit-content;
+    }
+
+    .contact-email:hover {
+      background: var(--accent);
+      color: var(--black);
+    }
+
+    /* DIVIDER */
+    .divider {
+      max-width: 900px;
+      margin: 0 auto 5rem;
+      padding: 0 2.5rem;
+      border-top: 1px solid #1a1a1a;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid #1a1a1a;
+      padding: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer .foot-left {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: #444;
+    }
+
+    footer .foot-right {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: #333;
+    }
+
+    footer a {
+      color: #444;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--accent);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .animate.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .hero { padding: 10rem 1.5rem 5rem; }
+      .section { padding: 0 1.5rem 4rem; }
+      .contact-card { padding: 2rem 1.5rem; }
+      footer { padding: 2rem 1.5rem; }
+      .divider { padding: 0 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      <span>//</span> boring karma
+    </div>
+    <div class="nav-badge">support</div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">
+      <span>●</span> habit tracker
+    </div>
+    <h1>we're here<br /><span class="dim">to help.</span></h1>
+    <p>
+      Having trouble with <strong>Boring Karma</strong>? Browse the FAQ below or reach out directly — we respond within 24 hours.
+    </p>
+  </div>
+
+  <!-- FAQ -->
+  <div class="section animate">
+    <div class="section-label">// frequently asked</div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <div class="faq-q">
+          How do I create a new habit?
+          <span class="faq-arrow">+</span>
+        </div>
+        <div class="faq-a">
+          Tap the <strong>+</strong> button on the home screen to add a new habit. Give it a name, set your frequency (daily, weekly, or custom), and optionally set a reminder time. Your habit will appear on your dashboard immediately.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          How does the karma scoring system work?
+          <span class="faq-arrow">+</span>
+        </div>
+        <div class="faq-a">
+          Every time you complete a habit, you earn karma points. Streaks multiply your earnings — the longer your streak, the more karma per check-in. Missing a habit reduces your karma. The goal is steady, boring consistency over flashy bursts.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          Can I edit or delete a habit?
+          <span class="faq-arrow">+</span>
+        </div>
+        <div class="faq-a">
+          Yes. Long press any habit on the home screen to access the edit and delete options. Note: deleting a habit also removes its history and karma earned from it.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          Will my data be backed up?
+          <span class="faq-arrow">+</span>
+        </div>
+        <div class="faq-a">
+          Boring Karma stores your data locally on your device. We recommend enabling iCloud Backup in your iPhone settings to ensure your habit data is preserved across reinstalls or device changes.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          Why aren't my notifications working?
+          <span class="faq-arrow">+</span>
+        </div>
+        <div class="faq-a">
+          Go to <strong>Settings → Notifications → Boring Karma</strong> and ensure notifications are enabled. Also check that Do Not Disturb or Focus mode isn't blocking them. If the issue persists, try removing and re-adding reminders within the app.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          How do I reset my progress?
+          <span class="faq-arrow">+</span>
+        </div>
+        <div class="faq-a">
+          Go to <strong>Settings</strong> inside the app and tap <strong>Reset All Data</strong>. This is irreversible and will wipe all habits, streaks, and karma. Please proceed carefully.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">
+          Is Boring Karma free to use?
+          <span class="faq-arrow">+</span>
+        </div>
+        <div class="faq-a">
+          Boring Karma is free to download and use. Some features may be part of a future premium plan. We'll always be transparent about what's free and what's paid.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <div class="section animate">
+    <div class="section-label">// still stuck?</div>
+    <div class="contact-card">
+      <h2>contact support.</h2>
+      <p>
+        Can't find what you're looking for? Send us an email and we'll get back to you as soon as possible — usually within 24 hours.
+      </p>
+      <a class="contact-email" href="mailto:codethenic@gmail.com">
+        → codethenic@gmail.com
+      </a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="foot-left">
+      © 2026 Boring Karma. All rights reserved.
+    </div>
+    <div class="foot-right">
+      <a href="mailto:codethenic@gmail.com">codethenic@gmail.com</a>
+    </div>
+  </footer>
+
+  <script>
+    // FAQ toggle
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.animate').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
