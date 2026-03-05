@@ -4,12 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Support — Boring Karma</title>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Hanken+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --black: #0a0a0a;
       --white: #f5f5f0;
-      --grey: #2a2a2a;
       --mid: #555;
       --accent: #b8ff57;
       --accent-dim: #6a9933;
@@ -22,7 +21,7 @@
     body {
       background: var(--black);
       color: var(--white);
-      font-family: 'Syne', sans-serif;
+      font-family: 'Hanken Grotesk', sans-serif;
       line-height: 1.6;
       min-height: 100vh;
     }
@@ -38,7 +37,7 @@
       justify-content: space-between;
       border-bottom: 1px solid #1a1a1a;
       backdrop-filter: blur(12px);
-      background: rgba(10,10,10,0.85);
+      background: rgba(10,10,10,0.88);
     }
 
     .nav-logo {
@@ -51,9 +50,7 @@
       gap: 0.5rem;
     }
 
-    .nav-logo span {
-      color: var(--mid);
-    }
+    .nav-logo span { color: var(--mid); }
 
     .nav-badge {
       border: 1px solid var(--accent-dim);
@@ -90,22 +87,21 @@
     }
 
     .hero h1 {
-      font-size: clamp(3rem, 8vw, 6rem);
-      font-weight: 800;
-      line-height: 1.0;
-      letter-spacing: -0.02em;
+      font-size: clamp(3.5rem, 10vw, 7.5rem);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
       animation: fadeUp 0.6s 0.1s ease both;
     }
 
-    .hero h1 .dim {
-      color: #333;
-    }
+    .hero h1 .dim { color: #333; }
 
     .hero p {
       margin-top: 2rem;
       font-size: 1.1rem;
       color: #888;
       max-width: 520px;
+      font-weight: 500;
       animation: fadeUp 0.6s 0.2s ease both;
     }
 
@@ -114,7 +110,7 @@
       font-weight: 700;
     }
 
-    /* SECTION */
+    /* SECTIONS */
     .section {
       max-width: 900px;
       margin: 0 auto;
@@ -135,7 +131,6 @@
     .faq-list {
       display: flex;
       flex-direction: column;
-      gap: 0;
     }
 
     .faq-item {
@@ -153,26 +148,24 @@
       justify-content: space-between;
       align-items: center;
       font-size: 1.05rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--white);
       transition: color 0.2s;
     }
 
-    .faq-item:hover .faq-q {
-      color: var(--accent);
-    }
+    .faq-item:hover .faq-q { color: var(--accent); }
 
     .faq-arrow {
-      font-size: 1.2rem;
+      font-size: 1.4rem;
       color: var(--accent);
       transition: transform 0.3s;
       flex-shrink: 0;
       margin-left: 1rem;
+      line-height: 1;
+      font-family: 'Space Mono', monospace;
     }
 
-    .faq-item.open .faq-arrow {
-      transform: rotate(45deg);
-    }
+    .faq-item.open .faq-arrow { transform: rotate(45deg); }
 
     .faq-a {
       max-height: 0;
@@ -180,12 +173,23 @@
       transition: max-height 0.4s ease, padding 0.3s ease;
       color: #777;
       font-size: 0.95rem;
-      line-height: 1.7;
+      line-height: 1.75;
+      font-weight: 500;
     }
 
     .faq-item.open .faq-a {
       max-height: 300px;
       padding-top: 1rem;
+    }
+
+    .faq-a strong { color: #bbb; font-weight: 700; }
+
+    /* DIVIDER */
+    .divider {
+      max-width: 900px;
+      margin: 0 auto 5rem;
+      padding: 0 2.5rem;
+      border-top: 1px solid #1a1a1a;
     }
 
     /* CONTACT */
@@ -211,15 +215,16 @@
     }
 
     .contact-card h2 {
-      font-size: 1.8rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
     }
 
     .contact-card p {
       color: #666;
       font-size: 0.95rem;
       max-width: 420px;
+      font-weight: 500;
     }
 
     .contact-email {
@@ -235,19 +240,12 @@
       text-decoration: none;
       transition: background 0.2s, color 0.2s;
       width: fit-content;
+      margin-top: 0.4rem;
     }
 
     .contact-email:hover {
       background: var(--accent);
       color: var(--black);
-    }
-
-    /* DIVIDER */
-    .divider {
-      max-width: 900px;
-      margin: 0 auto 5rem;
-      padding: 0 2.5rem;
-      border-top: 1px solid #1a1a1a;
     }
 
     /* FOOTER */
@@ -273,19 +271,13 @@
       color: #333;
     }
 
-    footer a {
-      color: #444;
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      color: var(--accent);
-    }
+    footer a { color: #444; text-decoration: none; }
+    footer a:hover { color: var(--accent); }
 
     /* ANIMATIONS */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
+      to   { opacity: 1; transform: translateY(0); }
     }
 
     .animate {
@@ -317,17 +309,15 @@
     <div class="nav-logo">
       <span>//</span> boring karma
     </div>
-    <div class="nav-badge">support</div>
+    <div class="nav-badge">&lt;/&gt; support</div>
   </nav>
 
   <!-- HERO -->
   <div class="hero">
-    <div class="hero-tag">
-      <span>●</span> habit tracker
-    </div>
+    <div class="hero-tag">&#9679; habit tracker</div>
     <h1>we're here<br /><span class="dim">to help.</span></h1>
     <p>
-      Having trouble with <strong>Boring Karma</strong>? Browse the FAQ below or reach out directly — we respond within 24 hours.
+      Having trouble with <strong>Boring Karma</strong>? Browse the FAQ below or reach out directly &mdash; we respond within 24 hours.
     </p>
   </div>
 
@@ -352,7 +342,7 @@
           <span class="faq-arrow">+</span>
         </div>
         <div class="faq-a">
-          Every time you complete a habit, you earn karma points. Streaks multiply your earnings — the longer your streak, the more karma per check-in. Missing a habit reduces your karma. The goal is steady, boring consistency over flashy bursts.
+          Every time you complete a habit, you earn karma points. Streaks multiply your earnings &mdash; the longer your streak, the more karma per check-in. Missing a habit reduces your karma. The goal is steady, boring consistency over flashy bursts.
         </div>
       </div>
 
@@ -382,7 +372,7 @@
           <span class="faq-arrow">+</span>
         </div>
         <div class="faq-a">
-          Go to <strong>Settings → Notifications → Boring Karma</strong> and ensure notifications are enabled. Also check that Do Not Disturb or Focus mode isn't blocking them. If the issue persists, try removing and re-adding reminders within the app.
+          Go to <strong>Settings &rarr; Notifications &rarr; Boring Karma</strong> and ensure notifications are enabled. Also check that Do Not Disturb or Focus mode isn't blocking them. If the issue persists, try removing and re-adding reminders within the app.
         </div>
       </div>
 
@@ -417,10 +407,10 @@
     <div class="contact-card">
       <h2>contact support.</h2>
       <p>
-        Can't find what you're looking for? Send us an email and we'll get back to you as soon as possible — usually within 24 hours.
+        Can't find what you're looking for? Send us an email and we'll get back to you as soon as possible &mdash; usually within 24 hours.
       </p>
       <a class="contact-email" href="mailto:codethenic@gmail.com">
-        → codethenic@gmail.com
+        &rarr; codethenic@gmail.com
       </a>
     </div>
   </div>
@@ -428,7 +418,7 @@
   <!-- FOOTER -->
   <footer>
     <div class="foot-left">
-      © 2026 Boring Karma. All rights reserved.
+      &copy; 2026 Boring Karma. All rights reserved.
     </div>
     <div class="foot-right">
       <a href="mailto:codethenic@gmail.com">codethenic@gmail.com</a>
@@ -436,26 +426,30 @@
   </footer>
 
   <script>
-    // FAQ toggle
-    document.querySelectorAll('.faq-item').forEach(item => {
-      item.addEventListener('click', () => {
-        const isOpen = item.classList.contains('open');
-        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-        if (!isOpen) item.classList.add('open');
+    // FAQ accordion toggle
+    document.querySelectorAll('.faq-item').forEach(function(item) {
+      item.addEventListener('click', function() {
+        var isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(function(i) {
+          i.classList.remove('open');
+        });
+        if (!isOpen) { item.classList.add('open'); }
       });
     });
 
-    // Scroll animations
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          observer.unobserve(e.target);
+    // Scroll-triggered fade-up animations
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
         }
       });
     }, { threshold: 0.1 });
 
-    document.querySelectorAll('.animate').forEach(el => observer.observe(el));
+    document.querySelectorAll('.animate').forEach(function(el) {
+      observer.observe(el);
+    });
   </script>
 
 </body>
